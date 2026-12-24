@@ -7,7 +7,7 @@ export const ARENA = {
 };
 
 export const PLAYER = {
-  speed: 220, // top speed
+  speed: 120, // top speed
   acceleration: 500, // speed gained each second. Lower feels heavier
   slowdown: 650, // speed lost each second when stopping. Lower slides further
 };
