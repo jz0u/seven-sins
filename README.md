@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-Then open the address it prints. For now you'll see an empty black screen.
+Then open the address it prints. Right-click to move, or hold the right button to keep moving towards the mouse.
 
 ## Commands
 
@@ -24,4 +24,4 @@ Then open the address it prints. For now you'll see an empty black screen.
 
 ## Artwork
 
-Sprites and sound go in `public/assets/`, which git ignores, so they never reach this repo. Anyone who clones it needs their own copy of that folder.
+Sprites and sound go in `public/assets/`, which git ignores, so they never reach this repo. Anyone who clones it needs their own copy of that folder. The player sprite is `public/assets/player.png`; without it, a white box stands in.
