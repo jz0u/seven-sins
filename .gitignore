@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env*
+*.log
+.DS_Store
+
+# Artwork and sound stay on your computer, not in this public repo
+public/assets/
