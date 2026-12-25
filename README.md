@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-Then open the address it prints. Right-click to move, or hold the right button to keep moving towards the mouse.
+Then open the address it prints. Right-click to run, or double right-click to sprint. Hold the button to keep moving towards the mouse.
 
 ## Commands
 

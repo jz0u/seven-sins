@@ -1,9 +1,10 @@
 import Phaser from 'phaser';
-import { ARENA } from '../settings';
+import { ARENA, DOUBLE_CLICK } from '../settings';
 import { Player, loadPlayerArt } from '../entities/Player';
 
 export class Arena extends Phaser.Scene {
   player: Player;
+  lastClick = { time: -Infinity, x: 0, y: 0 }; // the previous right-click
 
   constructor() {
     super('Arena');
@@ -29,13 +30,26 @@ export class Arena extends Phaser.Scene {
 
     // Right-click is for moving, so turn off the browser's right-click menu
     this.input.mouse.disableContextMenu();
-    this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => this.moveToMouse(pointer));
+    this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => this.onClick(pointer));
   }
 
   update(time: number, delta: number) {
     // Holding the button keeps him following the mouse
     this.moveToMouse(this.input.activePointer);
     this.player.update(delta / 1000); // delta is in milliseconds
+  }
+
+  // Right-click runs. A second one soon after, in about the same place, sprints.
+  onClick(pointer: Phaser.Input.Pointer) {
+    if (!pointer.rightButtonDown()) return;
+
+    const now = performance.now(); // milliseconds since the page opened
+    const wait = now - this.lastClick.time;
+    const gap = Phaser.Math.Distance.Between(pointer.x, pointer.y, this.lastClick.x, this.lastClick.y);
+    this.lastClick = { time: now, x: pointer.x, y: pointer.y };
+
+    this.player.sprinting = wait <= DOUBLE_CLICK.time && gap <= DOUBLE_CLICK.distance;
+    this.moveToMouse(pointer);
   }
 
   moveToMouse(pointer: Phaser.Input.Pointer) {
