@@ -38,7 +38,7 @@ export class Player {
     this.facing = [PLAYER_ART.startFacing, ...PLAYER_ART.directions].find((d) => this.hasArt(d));
 
     if (this.facing) {
-      this.sprite = scene.add.image(x, y, '').setOrigin(0.5, PLAYER_ART.feet);
+      this.sprite = scene.add.image(x, y, '');
       this.animate(0); // show the first frame
     } else {
       // No art on this computer, so show a plain box instead
@@ -108,12 +108,19 @@ export class Player {
     if (frames.length > 0) {
       // Step through the frames in a loop
       const step = Math.floor(this.animationTime * PLAYER_ART.animations[wanted].framesPerSecond);
-      this.sprite.setTexture(frames[step % frames.length]);
+      this.show(wanted, frames[step % frames.length]);
     } else {
       // That animation is missing, so hold the first frame of the other one
       const other = wanted === 'run' ? 'idle' : 'run';
-      this.sprite.setTexture(this.framesFor(other, this.facing)[0]);
+      this.show(other, this.framesFor(other, this.facing)[0]);
     }
+  }
+
+  // Swaps the image, keeping his feet on the same spot whatever size the image is
+  show(animation: string, frame: string) {
+    const image = this.sprite as Phaser.GameObjects.Image;
+    image.setTexture(frame);
+    image.setOrigin(0.5, PLAYER_ART.animations[animation].feet / image.height);
   }
 
   // The frames that loaded for one animation and direction

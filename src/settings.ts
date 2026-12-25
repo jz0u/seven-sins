@@ -15,13 +15,14 @@ export const PLAYER = {
 // The player's art: public/assets/player/<animation>/<direction>/frame_000.png and up
 export const PLAYER_ART = {
   // frames is how many images each direction has. Higher framesPerSecond plays faster.
+  // feet is how many pixels down the image his feet are. The images can be different
+  // sizes, so each animation has its own.
   animations: {
-    idle: { frames: 8, framesPerSecond: 8 },
-    run: { frames: 8, framesPerSecond: 10 },
-    sprint: { frames: 8, framesPerSecond: 12 }, // loaded, but nothing plays it yet
+    idle: { frames: 8, framesPerSecond: 8, feet: 89 },
+    run: { frames: 8, framesPerSecond: 10, feet: 62 },
+    sprint: { frames: 8, framesPerSecond: 12, feet: 62 }, // loaded, but nothing plays it yet
   },
   // Folder names, going clockwise from facing right. Keep them in this order.
   directions: ['east', 'south-east', 'south', 'south-west', 'west', 'north-west', 'north', 'north-east'],
   startFacing: 'south',
-  feet: 89 / 128, // how far down the image his feet are: pixel 89 of 128
 };
