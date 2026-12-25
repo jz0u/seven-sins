@@ -24,4 +24,4 @@ Then open the address it prints. Right-click to move, or hold the right button t
 
 ## Artwork
 
-Sprites and sound go in `public/assets/`, which git ignores, so they never reach this repo. Anyone who clones it needs their own copy of that folder. The player sprite is `public/assets/player.png`; without it, a white box stands in.
+Sprites and sound go in `public/assets/`, which git ignores, so they never reach this repo. Anyone who clones it needs their own copy of that folder. The player's frames are `public/assets/player/<animation>/<direction>/frame_000.png` and up. The animations are `idle`, `run` and `sprint`, and the directions are `north`, `north-east`, `east` and so on. If there are none, a white box stands in.

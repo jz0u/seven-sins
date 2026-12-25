@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { ARENA } from '../settings';
-import { Player } from '../entities/Player';
+import { Player, loadPlayerArt } from '../entities/Player';
 
 export class Arena extends Phaser.Scene {
   player: Player;
@@ -12,7 +12,7 @@ export class Arena extends Phaser.Scene {
   // Phaser runs preload first, then create once, then update every frame
 
   preload() {
-    this.load.image('player', 'assets/player.png');
+    loadPlayerArt(this);
   }
 
   create() {
