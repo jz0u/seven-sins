@@ -30,6 +30,7 @@ export class Player {
   animationTime = 0; // seconds since this animation started, which picks the frame
   velocity = new Phaser.Math.Vector2(0, 0); // how fast he is moving, and which way
   target: Phaser.Math.Vector2 | null = null; // where he is going, or null when idle
+  sprinting = false;
 
   constructor(scene: Phaser.Scene, x: number, y: number) {
     this.scene = scene;
@@ -67,12 +68,14 @@ export class Player {
       this.sprite.setPosition(this.target.x, this.target.y);
       this.velocity.set(0, 0);
       this.target = null;
+      this.sprinting = false;
       return;
     }
 
     // The fastest he can go and still brake in time to stop on the target
     const brakingSpeed = Math.sqrt(2 * PLAYER.slowdown * distance);
-    const wantedSpeed = Math.min(PLAYER.speed, brakingSpeed);
+    const topSpeed = this.sprinting ? PLAYER.speed * PLAYER.sprintMultiplier : PLAYER.speed;
+    const wantedSpeed = Math.min(topSpeed, brakingSpeed);
     const wantedVelocity = toTarget.setLength(wantedSpeed);
 
     // Shift the current velocity towards the wanted one a little each frame.
@@ -96,8 +99,12 @@ export class Player {
       if (this.hasArt(direction)) this.facing = direction;
     }
 
-    // Run while he has somewhere to go, idle when he doesn't
-    const wanted = this.target ? 'run' : 'idle';
+    // Run or sprint while he has somewhere to go, idle when he doesn't
+    let wanted = 'idle';
+    if (this.target) wanted = this.sprinting ? 'sprint' : 'run';
+    // No sprint art for this direction: use the run instead
+    if (wanted === 'sprint' && this.framesFor('sprint', this.facing).length === 0) wanted = 'run';
+
     if (wanted !== this.animation) {
       this.animation = wanted;
       this.animationTime = 0;
